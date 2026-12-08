@@ -1,0 +1,13 @@
+const assert = require('node:assert/strict');
+const {analyse}=require('./core.js');
+const e=(timestamp, level='INFO', source='gateway')=>JSON.stringify({timestamp,source,level,message:'test'});
+let a=analyse([e('2026-12-08T14:00:02Z'),e('2026-12-08T19:30:01+05:30','error'),e('2026-12-08T14:00:01Z'),e(null),e('2026-12-08T14:00:01'),e('2026-02-30T14:00:01Z'),'{','[]',e('2026-12-08T14:00:00Z','INFO','')].join('\n'));
+assert.deepEqual(a.timed.map(x=>x.line),[2,3,1]); 
+assert.deepEqual(a.undated.map(x=>x.line),[4,5,6]); 
+assert.deepEqual(a.issues.map(x=>x.line),[7,8,9]);
+assert.equal(a.failures,1); assert.equal(a.orderFlags,1);
+assert.deepEqual(analyse('').timed,[]);
+assert.equal(analyse(e('2024-02-29T00:00:00Z')).timed.length,1);
+assert.equal(analyse(e('2024-02-29T24:00:00Z')).undated.length,1);
+assert.equal(analyse(e('2026-01-01T00:00:00+25:00')).undated.length,1);
+console.log('All 9 assertions passed.');
