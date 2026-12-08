@@ -1,0 +1,4 @@
+{"timestamp":"2027-01-14T15:12:18.045+05:30","source":"orders","trace_id":"ord-7f2","span_id":"ord","parent_span_id":"gw","message":"Reserve inventory before persisting order"}
+{"timestamp":"2027-01-14T09:42:18.713Z","source":"orders","trace_id":"ord-7f2","span_id":"ord","parent_span_id":"gw","message":"Inventory reservation call failed","level":"ERROR","status_code":503}
+{"timestamp":"2027-01-14T09:42:19.025Z","source":"orders","trace_id":"ord-810","span_id":"ord-b","parent_span_id":"gw-b","message":"Reserve inventory"}
+{"timestamp":"2027-01-14T09:42:19.266Z","source":"orders","trace_id":"ord-810","span_id":"ord-b","parent_span_id":"gw-b","message":"Order persisted","status_code":201}

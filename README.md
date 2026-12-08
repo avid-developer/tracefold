@@ -1,12 +1,28 @@
-# TraceFold
-A local-first defensive log timeline demo. Open index.html in a browser and try the built-in synthetic dataset. Nothing is uploaded; there are no server calls or third-party runtime dependencies. Input is JSON Lines only. Run the parser checks with `node test.js`.
+# TraceFold / Incident Workbench
 
-The viewer normalises timezone-qualified ISO timestamps to UTC, preserves file order when timestamps tie, flags timestamps that go backwards relative to the immediately preceding timed input, and separates records with missing timestamps from malformed rows. The same timestamp or a source clock error can make real event ordering ambiguous. This is a triage aid, not forensic proof. The demo supports up to 1 MB and 5,000 lines.
+Three services logged the same failed checkout. The gateway knows about a 502; the inventory worker knows about a database pool timeout. Its clock also disagrees with the order service. TraceFold lets you follow the request without trusting that clock comparison as proof of what caused what.
 
-## GenHacks checklist
-- Track: AI, Agentic Systems, Cybersecurity, and Dev Tools (defensive security / developer tools; the prototype uses no AI at runtime).
-- Join the hackathon on Devpost. Review the source, try another synthetic sample, and add your own improvements before presenting the work.
-- After you approve public sharing, put the reviewed code in a public repository. Never include employer logs, credentials, or personal data.
-- Record a video of up to three minutes and enable embedding on YouTube or Vimeo. Demo the input order, the UTC-sorted view, the missing-clock bucket, and the error filter. Explain why the UI refuses to put undated events on the timeline.
-- Disclose tools used: this starter code and documentation were generated with ChatGPT assistance. Describe your actual contribution, distinguishing original changes from assistance. Any later tools or libraries must also be listed.
-- Submit the project page, code link, demo URL and track before Dec 27 2026 at 03:30 IST. Target Dec 26 evening.
+## Run it
+
+Open `index.html` next to its JS and CSS files, or use the standalone `tracefold.html` if downloaded from the release package. No build, accounts, API keys, server, runtime dependencies or model required. Use the built-in incident first:
+1. Open **ord-7f2** and compare the two explicit parent→child links with the clock warning.
+2. Click **Inspect error** to jump to the inventory log at its original filename and line number.
+3. Switch to **ord-810** to see a neighboring request travel through the same services without a logged error.
+4. Open **Input report** to see why the malformed line and the unrelated health-probe event are not on either request.
+
+## Import
+
+One JSON object per line, up to 5 MB and 20,000 lines combined. Supported inputs include common aliases for service/source, message/body, trace ID, span ID, parent span ID, severity, HTTP status and error code. See `sample.js` for three variants. This is not a full OTLP decoder. A log without a trace ID is never guessed into a request. Import stays in memory; there are no runtime network calls or storage writes. Files are never sent to a server by the app.
+
+## Evidence and limits
+
+- Exact IDs join records; conflict, cycles and missing parents prevent the questionable links from being trusted.
+- Source timestamps are displayed in UTC; time is not used to infer a parent/child link. A child apparently starting before its parent's earliest observed event is reported as a clock conflict, not proof of skew.
+- An explicit downstream error is a candidate when structurally connected to upstream symptoms. Competing signals remain ambiguous. A 5xx alone has no diagnosed source. This is evidence for investigation, not a root-cause guarantee.
+- The example, organization and logs are entirely synthetic. No employer data or code was used.
+
+Run `node --test test.js` for parser, linkage and diagnosis tests. Browser checks use imported fixture files and the example workflow.
+
+## GenHacks and AI disclosure
+
+Track: AI, Agentic Systems, Cybersecurity, and Dev Tools (developer tooling). ChatGPT generated the implementation, test and demonstration materials. TraceFold does not use AI at runtime.

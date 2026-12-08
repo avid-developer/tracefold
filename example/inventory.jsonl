@@ -1,0 +1,6 @@
+{"ts":"2027-01-14T09:42:17.967Z","resource":{"service.name":"inventory"},"trace_id":"ord-7f2","span_id":"inv","parent_span_id":"ord","body":{"stringValue":"Started reservation on inventory worker"}}
+{"ts":"2027-01-14T09:42:18.689Z","resource":{"service.name":"inventory"},"trace_id":"ord-7f2","span_id":"inv","parent_span_id":"ord","severityText":"ERROR","body":{"stringValue":"Waited 650 ms for a database connection; pool acquisition timed out"},"attributes":{"error.type":"DB_POOL_TIMEOUT"}}
+{"resource":{"service.name":"inventory"},"trace_id":"ord-7f2","span_id":"inv","parent_span_id":"ord","severityText":"WARN","body":{"stringValue":"Buffered diagnostic: pool snapshot unavailable"}}
+{"ts":"2027-01-14T09:42:19.077Z","resource":{"service.name":"inventory"},"trace_id":"ord-810","span_id":"inv-b","parent_span_id":"ord-b","body":{"stringValue":"Started reservation"}}
+{"ts":"2027-01-14T09:42:19.220Z","resource":{"service.name":"inventory"},"trace_id":"ord-810","span_id":"inv-b","parent_span_id":"ord-b","body":{"stringValue":"Inventory reserved"}}
+{ malformed example

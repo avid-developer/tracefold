@@ -1,11 +1,20 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TraceFold | Local log timeline</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#eef1f6;color:#15243b;font:16px/1.55 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:36px 20px 60px}header{background:#182947;color:#fff;padding:26px 29px;border-radius:16px}h1{font-size:2.6rem;margin:0}h2{margin:.4rem 0 1rem}p{margin:.45rem 0}section{margin-top:20px;background:white;border:1px solid #cdd7e6;border-radius:14px;padding:20px}label{display:block;font-weight:650}textarea{width:100%;min-height:128px;margin:8px 0;font:14px/1.4 monospace;padding:10px;border:1px solid #73839f;border-radius:8px}button{background:#244e92;color:white;border:0;padding:9px 13px;border-radius:8px;font:inherit;cursor:pointer}button+button{margin-left:6px}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #a85400;outline-offset:3px}.meta{color:#475874;font-size:.9em}ul{list-style:none;padding:0;margin:0}li{padding:12px 0;border-top:1px solid #dbe2ed;overflow-wrap:anywhere;white-space:pre-wrap}.pill{color:#812a19;background:#ffede5;border-radius:6px;padding:2px 6px;font-weight:650;font-size:.86em}.actions{margin-top:8px}code{overflow-wrap:anywhere}
-</style></head>
-<body><main><header><div>LOCAL LOG TRIAGE</div><h1>TraceFold</h1><p>Reconstruct the order of events without pretending every log line has a reliable timestamp.</p></header>
-<section><label for="log">Paste one JSON event per line</label><p class="meta">Fields: <code>timestamp</code> (ISO 8601 with timezone), <code>source</code>, <code>level</code>, <code>message</code>. Files stay in this browser.</p><textarea id="log" spellcheck="false"></textarea><label for="file">Or load a local .jsonl file (max 1 MB)</label><input id="file" type="file" accept=".jsonl,.ndjson,.txt,application/x-ndjson"><div class="actions"><button id="run">Analyse logs</button><button id="sample">Load synthetic example</button></div><p id="status" role="status"></p></section>
-<section><h2 id="timedTitle">Timeline · UTC</h2><label><input id="flagged" type="checkbox"> Show only errors and flagged events</label><ul id="timed" aria-labelledby="timedTitle"></ul></section>
-<section><h2 id="undatedTitle">No reliable timestamp</h2><p class="meta">These events are not assigned a position in the timeline.</p><ul id="undated" aria-labelledby="undatedTitle"></ul></section>
-<section><h2 id="invalidTitle">Invalid lines</h2><ul id="issues" aria-labelledby="invalidTitle"></ul></section>
-</main><script src="core.js"></script><script src="ui.js"></script></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>TraceFold | Incident Workbench</title><link rel="stylesheet" href="style.css"><script defer src="core.js"></script><script defer src="sample.js"></script><script defer src="app.js"></script></head>
+<body>
+<header class="top"><div class="brand"><svg viewBox="0 0 40 40" width="39" height="39" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="10" fill="#d7f98a"/><path d="M28 12H13v7h7v9h8m-15-9v9" fill="none" stroke="#141b11" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>TraceFold</b><small>INCIDENT WORKBENCH</small></div></div><div class="topright"><span class="local"><i></i> Runs in this browser</span><button type="button" id="openImport">Import logs</button></div></header>
+<main class="shell">
+ <div class="hero"><div><div class="eyebrow">TRACE INVESTIGATION</div><h1>Follow the failure.</h1><p>Connect events by trace and span IDs. Keep missing evidence visible.</p></div><div class="demo"><span class="chip" id="dataset">SYNTHETIC INCIDENT</span><button type="button" class="quiet" id="sample">Load example</button></div></div>
+ <div class="meters" id="meters" aria-label="Dataset summary"></div>
+ <div class="workspace">
+  <aside class="rail" aria-label="Trace list"><div class="section-label">REQUESTS <span id="requestCount"></span></div><label for="query" class="sr">Search requests</label><input id="query" type="search" placeholder="Search requests"><div id="traceList"></div><p class="rail-note">Events without a trace ID are kept in the input report, not guessed into a request.</p></aside>
+  <section class="investigation" aria-label="Investigation">
+   <div id="investigation"></div>
+   <section class="events" id="eventBox"><div class="event-head"><div><div class="eyebrow">EVENT LEDGER</div><h2>What the logs say</h2></div><div class="filters"><label class="sr" for="service">Service</label><select id="service"><option value="">All services</option></select><label class="check"><input id="errors" type="checkbox"> Errors only</label></div></div><div id="eventList"></div></section>
+  </section>
+ </div>
+ <details class="report"><summary>Input report <span id="reportCount"></span></summary><div id="reportBody"></div></details>
+ <footer>TRACEFOLD <span>•</span> Exact trace IDs for grouping. Explicit span links for structure. Source clocks for display only.</footer>
+</main>
+<dialog id="importDialog"><form id="importForm"><div class="eyebrow">LOCAL IMPORT</div><h2>Open log exports</h2><p>Select one or more JSONL files, paste JSONL, or do both. Each line is one event. Logs are not uploaded or persisted.</p><label for="files">Files</label><input id="files" type="file" multiple accept=".jsonl,.ndjson,.txt"><label for="paste">Paste logs</label><textarea id="paste" rows="4" placeholder='{"service":"gateway","trace_id":"example","message":"Request accepted"}'></textarea><p class="limit">Combined limit: 5 MB / 20,000 lines. Supports common trace, span, service, and timestamp field aliases.</p><div class="notice" id="importError" role="alert"></div><div class="dialog-actions"><button type="button" class="quiet" id="cancelImport">Cancel</button><button type="submit">Analyze locally</button></div></form></dialog>
+<div class="sr" role="status" id="announce"></div>
+</body></html>

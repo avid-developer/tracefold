@@ -1,0 +1,5 @@
+{"time":"2027-01-14T09:42:18.018Z","service":"gateway","traceId":"ord-7f2","spanId":"gw","msg":"POST /orders accepted"}
+{"time":"2027-01-14T09:42:18.732Z","service":"gateway","traceId":"ord-7f2","spanId":"gw","statusCode":502,"level":"error","msg":"POST /orders failed; returned 502"}
+{"time":"2027-01-14T09:42:19.004Z","service":"gateway","traceId":"ord-810","spanId":"gw-b","msg":"POST /orders accepted"}
+{"time":"2027-01-14T09:42:19.289Z","service":"gateway","traceId":"ord-810","spanId":"gw-b","statusCode":201,"msg":"Order created"}
+{"time":"2027-01-14T09:42:19.310Z","service":"gateway","msg":"Health probe responded","statusCode":200}
